@@ -1,5 +1,8 @@
-const C='moamen-lab-v2';
-self.addEventListener('install',e=>{self.skipWaiting();});
+const C='moamen-lab-v3';
+const ASSETS=['./','./index.html','./figs-v2.jpg','./manifest.webmanifest','./icon-512.png'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).catch(()=>{}).then(()=>self.skipWaiting()));
+});
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
