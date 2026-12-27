@@ -366,7 +366,7 @@ const DEV=[
  {id:'shadow',ar:'جهاز الظل',off:'شكله مزولة',en:'Shadow stick',say:'شادو ستيك',page:'ص١٠٤',tile:8,
   use:'تحديد الوقت من طول الظل واتجاهه. (الاسم المطبوع تحت الشكل مش واضح في الصورة)',
   goal:'خلّي طول الظل ٢ سم'},
- {id:'float',ar:'الطفو والغوص',off:'الكثافة',en:'Float or sink',say:'فلوت أور سينك',page:'ص١٠٧',tile:null,
+ {id:'float',ar:'الطفو والغوص',off:'الكثافة',en:'Float or sink',say:'فلوت أور سينك',page:'ص١٠٧',tile:15,
   use:'مقارنة كثافة الجسم بكثافة الماء: الأقل كثافة يطفو، والأكبر يغوص.',
   goal:'جرّب ٣ أجسام تطفو'}
 ];
@@ -736,11 +736,11 @@ DEV[8].init=function(root){
   });
 };
 const ICON={electro:'⚡',hofmann:'🧪',coulomb:'📏',newton:'⚖️',compass:'🧭',brush:'🖌️',dialysis:'💧',shadow:'🌞',float:'🪵'};
-const SPR=(i)=>{const c=i%4,r=(i-c)/4;return 'background-image:url(figs-v2.jpg);background-size:400% 400%;background-position:'+(c*33.333)+'% '+(r*33.333)+'%'};
+const SPR=(i)=>{const c=i%4,r=(i-c)/4;return 'background-image:url(figs.svg);background-size:400% 400%;background-position:'+(c*33.333)+'% '+(r*33.333)+'%'};
 const TRY4=['electro','hofmann','coulomb','float'];
 function renderStations(){
   $('#stations').innerHTML=DEV.filter(d=>TRY4.indexOf(d.id)>=0).map(d=>
-    '<button class="st" data-id="'+d.id+'"><div class="thumb" style="padding:0;height:88px;'+(d.tile!=null?SPR(d.tile):'')+'">'+(d.tile!=null?'':ICON[d.id])+'</div>'+
+    '<button class="st" data-id="'+d.id+'"><div class="thumb" style="padding:0;height:92px;width:92px;margin:0 auto 8px;'+(d.tile!=null?SPR(d.tile):'')+'">'+(d.tile!=null?'':ICON[d.id])+'</div>'+
     '<b>'+d.ar+(d.off?' <span class="muted" style="font-weight:600">('+d.off+')</span>':'')+'</b><div class="goal">'+d.goal+'</div><div class="done">✓</div></button>').join('');
   $$('.st').forEach(b=>b.onclick=()=>{const st=DEV.find(x=>x.id===b.dataset.id);openStation(st);});
   paintProgress();
