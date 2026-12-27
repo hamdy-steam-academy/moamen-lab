@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3b46">
 <title>المعمل الافتراضي · علوم أولى إعدادي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --ink:#0a2630; --muted:#5d7482; --teal:#0e7c6b; --teal2:#12b886; --deep:#0b3b46;
@@ -178,6 +182,24 @@ nav button.on{color:var(--teal);font-weight:800;transform:translateY(-2px)}
   .sheetpg{box-shadow:none;border-radius:0;padding:0}
   @page{size:A4;margin:10mm}
 }
+
+/* ===== v2.1 ===== */
+.btn.big{width:100%;padding:16px;font-size:1.05rem;border-radius:18px}
+.cta{background:linear-gradient(135deg,#0e7c6b,#12b886);border:0;color:#fff}
+.cta h2{color:#fff}.cta .muted{color:rgba(255,255,255,.9)}
+.mgrid{display:grid;gap:10px}
+.mcard{display:flex;gap:10px;align-items:flex-start;background:#f7faf9;border:1px solid var(--line);border-radius:16px;padding:10px}
+.mimg{width:92px;height:92px;flex:0 0 92px;border-radius:12px;border:1px solid var(--line);background-color:#fff}
+.mbody{flex:1;min-width:0}
+.mbody b{display:block;font-size:.9rem;line-height:1.4}
+.muse{font-size:.78rem;color:var(--muted);margin:2px 0 6px}
+.mq{font-size:.72rem;padding:6px 10px}
+.mq-opts{display:grid;gap:6px;margin-top:6px}
+.mq-opts .opt{font-size:.8rem;padding:8px;text-align:right}
+.locked{opacity:.4;pointer-events:none}
+.lockedhint{margin-top:10px;background:#e6f8f1;color:#0b6b52;border-radius:12px;padding:8px 10px;font-weight:700;font-size:.8rem;text-align:center}
+body,p,h1,h2,h3,h4,li,td,th,.lbl,.qt,.opt,.mbody b{overflow-wrap:anywhere}
+img,svg{max-width:100%}
 </style>
 </head>
 <body>
@@ -197,28 +219,29 @@ nav button.on{color:var(--teal);font-weight:800;transform:translateY(-2px)}
       <div class="stat"><b>١٦</b><span>سؤال</span></div>
     </div>
   </div>
-</header>
+  <button class="btn ghost" id="installBtn" style="margin-top:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:8px 12px;font-size:.8rem;border-radius:14px">ثبّتها على الشاشة 📲</button>
+  </header>
 
 <main class="wrap">
 
   <!-- ============ LAB ============ -->
   <section class="view on" id="v-lab">
-    <div class="progress">
-      <div style="font-weight:800;font-size:.82rem">المحطات اللي خلّصتها</div>
-      <div class="bar"><i id="pbar"></i></div>
-      <div style="font-weight:800;font-size:.82rem" id="ptxt">٠ من ٨</div>
-    <button class="btn ghost" id="resetProg" style="padding:6px 10px;font-size:.72rem">صفر العدّاد</button></div>
-    <div class="card" style="background:linear-gradient(135deg,#e7f7f1,#e6f0fa)"><h2 style="margin-bottom:4px">خطة ٤٥ دقيقة على يومين 🗓️</h2><p class="muted" style="margin:0"><b>اليوم الأول (٢٥ د):</b> ١٠ د المحطات (٨ أجهزة: اسم + استخدام + جرّب التحدي) · ١٠ د الأشكال (سمّي الأرقام بالسحب) · ٥ د بطاقات.<br><b>اليوم التاني (٢٠ د):</b> ١٠ د امتحان تجريبي على الأشكال (٥ صور × ٣٠ ثانية) · ٥ د أسئلة سريعة · ٥ د ورقة المراجعة.</p></div>
-    <div class="grid" id="stations"></div>
+    <div class="card cta"><h2>علوم · الاختبار العملي</h2><p class="muted" style="margin:0 0 10px">كل جهاز وشكل بصورة واسم واستخدام. ذاكرهم واحد ورا التاني.</p>
+      <button class="btn p big" id="startStudy">ابدأ المذاكرة</button></div>
     <div class="card">
-      <h2>معرض النماذج (ص١٠٣ إلى ١٠٦)</h2>
-      <p class="muted" style="margin-bottom:8px">دوس على أي نموذج يظهرلك صفحته.</p>
-      <div id="models" style="display:grid;gap:8px"></div>
+      <h2>الأجهزة والنماذج 📸</h2>
+      <p class="muted" style="margin-bottom:8px">دوس «إيه اسمه؟» تختبر نفسك في كل واحد.</p>
+      <div id="models" class="mgrid"></div>
     </div>
+    <details class="card"><summary style="font-weight:800;cursor:pointer">ملاحظات الأمانة (اللي مش واضح في الصور)</summary><div id="notesList" style="margin-top:10px"></div></details>
   </section>
 
+  <section class="view" id="v-try"><div class="card"><h2>جرّب بنفسك 🧪</h2><p class="muted">٤ تجارب سريعة. دوس على أي واحدة.</p></div><div class="grid" id="stations"></div></section>
+
+  <section class="view" id="v-mist"><div class="card"><h2>أخطائي 📕</h2><p class="muted">كل حاجة غلطت فيها بتتسجل هنا تلقائي.</p><div class="ctrl"><button class="btn ghost" id="clearMist">امسح الأخطاء</button></div></div><div id="mistList"></div></section>
+
   <!-- ============ LABEL ============ -->
-  <section class="view" id="v-label"><div class="card"><h2>سمّي الأرقام على الشكل ✍️</h2><p class="muted">اسحب الاسم من تحت وحطه على الرقم اللي في الرسمة. (نفس فكرة الامتحان العملي: صور وأرقام وفراغات)</p><div class="ctrl"><button class="btn v" id="mockGo">امتحان تجريبي: ٥ أشكال × ٣٠ ثانية ⏱️</button></div></div><div id="figBox"></div></section>
+  <section class="view" id="v-exam"><div class="card"><h2>امتحان تجريبي ⏱️</h2><p class="muted">زي الامتحان: شكل قدامك و٣٠ ثانية.</p><div class="ctrl" style="flex-wrap:wrap"><button class="btn p" id="mockGo" style="flex:1;padding:14px">٥ أشكال × ٣٠ ثانية</button><button class="btn v" id="mcqGo" style="flex:1;padding:14px">١٨ سؤال</button></div></div><div id="figBox"></div></section>
 
   <!-- ============ MATCH ============ -->
   <section class="view" id="v-match">
@@ -231,7 +254,7 @@ nav button.on{color:var(--teal);font-weight:800;transform:translateY(-2px)}
   </section>
 
   <!-- ============ EXAM ============ -->
-  <section class="view" id="v-exam">
+  <section class="view" id="v-mcq">
     <div id="examStart" class="card" style="text-align:center">
       <h2>امتحان زي الورقة 📝</h2>
       <p class="muted">١٦ سؤال · ٨ دقايق · تصحيح فوري ومراجعة الأخطاء في الآخر.</p>
@@ -274,12 +297,10 @@ nav button.on{color:var(--teal);font-weight:800;transform:translateY(-2px)}
 <div class="toast" id="toast"></div>
 
 <nav>
-  <button class="on" data-v="lab"><span>🧪</span>المعمل</button>
-  <button data-v="label"><span>🏷️</span>تسمية</button>
-  <button data-v="match"><span>🔗</span>مطابقة</button>
-  <button data-v="exam"><span>📝</span>الامتحان</button>
-  <button data-v="sheet"><span>📄</span>ورقة</button>
-  <button data-v="notes"><span>🤝</span>ملاحظات</button>
+  <button data-v="lab" class="on"><span>📸</span>الأجهزة والنماذج</button>
+  <button data-v="try"><span>🧪</span>جرّب بنفسك</button>
+  <button data-v="exam"><span>⏱️</span>امتحان تجريبي</button>
+  <button data-v="mist"><span>📕</span>أخطائي</button>
 </nav>
 <script>
 (function(){
@@ -312,38 +333,46 @@ function speak(txt){
 
 /* ================= data ================= */
 const DEV=[
- {id:'electro',ar:'الإلكترونوسكوب',en:'Electroscope',say:'إلكترونوسكوب',page:'ص١٠٤',
+ {id:'electro',ar:'الإلكترونوسكوب',off:'مكشاف الشحنة الكهربية',en:'Electroscope',say:'إلكترونوسكوب',page:'ص١٠٤',tile:7,
   use:'الكشف عن الحالة الكهربية للجسم، ونوع الشحنة (موجبة أو سالبة)، ومقارنة مقدار الشحنة.',
   goal:'خلّي القراءة ٢٠ وحدة'},
- {id:'hofmann',ar:'فولتامتر هوفمان',en:'Hofmann voltameter',say:'هوفمان فولتاميتر',page:'ص١٠٤',
+ {id:'hofmann',ar:'فولتامتر هوفمان',off:'جهاز تحليل الماء',en:'Hofmann voltameter',say:'هوفمان فولتاميتر',page:'ص١٠٤',tile:11,
   use:'تحليل الماء إلى عنصريه: الهيدروجين والأكسجين (بالكهرباء).',
   goal:'طلّع الغازين'},
- {id:'coulomb',ar:'الكولوم ميتر',en:'Coulomb meter',say:'كولوم ميتر',page:'ص١٠٤',
+ {id:'coulomb',ar:'الكولوم ميتر',off:'مقياس الشحنة الكهربية',en:'Coulomb meter',say:'كولوم ميتر',page:'ص١٠٤',tile:12,
   use:'قياس الشحنة الكهربية الضعيفة.',
   goal:'خلّي الانحراف ٤٥°'},
- {id:'newton',ar:'النيوتن ميتر',en:'Newton meter',say:'نيوتن ميتر',page:'ص١٠٤',
-  use:'قياس وزن الجسم (الميزان الزنبركي).',
+ {id:'newton',ar:'النيوتن ميتر',off:'الميزان الزنبركي',en:'Newton meter',say:'نيوتن ميتر',page:'ص١٠٤',tile:9,
+  use:'قياس وزن الجسم.',
   goal:'خلّي القراءة ٨ نيوتن'},
- {id:'compass',ar:'البوصلة',en:'Compass',say:'كومباس',page:'ص١٠٤',
+ {id:'compass',ar:'البوصلة',off:'',en:'Compass',say:'كومباس',page:'ص١٠٤',tile:14,
   use:'تحديد الاتجاهات الجغرافية الأربعة.',
   goal:'خلّي الاتجاه شرق'},
- {id:'brush',ar:'الفرشاة المغناطيسية',en:'Magnetic brush',say:'ماجنتيك براش',page:'ص١٠٤',
+ {id:'brush',ar:'الفرشاة المغناطيسية',off:'',en:'Magnetic brush',say:'ماجنتيك براش',page:'ص١٠٤',tile:13,
   use:'الكشف عن البصمات غير الواضحة، بيستخدمها خبراء الأدلة الجنائية.',
   goal:'اكشف البصمة'},
- {id:'dialysis',ar:'جهاز الغسيل الكلوي',en:'Dialysis machine',say:'داياليسيس',page:'ص١٠٤',
+ {id:'dialysis',ar:'جهاز الغسيل الكلوي',off:'الكلية الصناعية',en:'Dialysis machine',say:'داياليسيس',page:'ص١٠٤',tile:10,
   use:'يقوم بدور الكُلى في تنقية الدم.',
   goal:'نضّف الدم من السموم'},
- {id:'shadow',ar:'جهاز الظل',en:'Shadow stick',say:'شادو ستيك',page:'ص١٠٤',
-  use:'تحديد الوقت من طول الظل واتجاهه. (الاسم المطبوع في الصفحة مش واضح)',
-  goal:'خلّي طول الظل ٢ سم'}
+ {id:'shadow',ar:'جهاز الظل',off:'شكله مزولة',en:'Shadow stick',say:'شادو ستيك',page:'ص١٠٤',tile:8,
+  use:'تحديد الوقت من طول الظل واتجاهه. (الاسم المطبوع تحت الشكل مش واضح في الصورة)',
+  goal:'خلّي طول الظل ٢ سم'},
+ {id:'float',ar:'الطفو والغوص',off:'الكثافة',en:'Float or sink',say:'فلوت أور سينك',page:'ص١٠٧',tile:null,
+  use:'مقارنة كثافة الجسم بكثافة الماء: الأقل كثافة يطفو، والأكبر يغوص.',
+  goal:'جرّب ٣ أجسام تطفو'}
 ];
 const MODELS=[
- ['مغناطيس حدوة حصان','١م/١ ص١٠٣'],['الخلية البكتيرية','٢م/١ ص١٠٣'],['فطر عفن الخبز','٢م/١ ص١٠٤'],
- ['الخلية النباتية','٢م/١ ص١٠٥'],['بكتيريا العقد الجذرية','٣م/١ ص١٠٥'],['الخلية الحيوانية','٣م/١ ص١٠٦'],
- ['المجموعة الشمسية','١م/٢ ص١٠٣']
+ {n:'الخلية البكتيرية',t:0,p:'ص١٠٣ · شكل ٢٠',u:'نموذج يوضّح شكل الخلية البكتيرية: خلية واحدة، وبها سوط وأهداب.'},
+ {n:'مغناطيس على شكل حدوة حصان',t:1,p:'ص١٠٣ · شكل ٢١',u:'نموذج للمغناطيس، وله قطبان: شمال وجنوب.'},
+ {n:'الخلية النباتية',t:2,p:'ص١٠٣ · شكل ٢٢',u:'نموذج يوضّح شكل الخلية النباتية ومكوناتها.'},
+ {n:'كرات الدم',t:3,p:'ص١٠٣ · شكل ٢٣',u:'صورة مجهرية لكرات الدم.'},
+ {n:'الخلية الحيوانية',t:4,p:'ص١٠٣ · شكل ٢٤',u:'نموذج يوضّح شكل الخلية الحيوانية ومكوناتها.'},
+ {n:'فطر عفن الخبز',t:5,p:'ص١٠٣ · شكل ٢٥',u:'نموذج يوضّح شكل فطر عفن الخبز.'},
+ {n:'المجموعة الشمسية',t:6,p:'ص١٠٣',u:'نموذج يوضّح ترتيب الكواكب حول الشمس.'}
 ];
 const NOTES=[
- ['ص١٠٤ · رقم ٨','اسم الجهاز المطبوع مش واضح في الصورة، لكن استخدامه واضح: تحديد الوقت من طول الظل واتجاهه. عشان كده سميته هنا «جهاز الظل» وهو مش اسم رسمي من الكتاب.'],
+ ['ص١٠٤ · رقم ٨','اسم الجهاز المطبوع تحت الشكل مش واضح في الصورة، وشكله مزولة (ساعة شمسية) واستخدامه واضح: تحديد الوقت من طول الظل واتجاهه. عشان كده سميته هنا «جهاز الظل» وده وصف مش اسم رسمي من الكتاب.'],
+ ['ص١٠٦ · الفئة (أ) والفئة (ب)','الفئة (أ) هي العناصر الممثلة وعدد مجموعاتها ٨، والفئة (ب) هي العناصر الانتقالية وعدد مجموعاتها ١٠. (اللي كان مكتوب في النسخة القديمة إن الفئة (أ) هي الانتقالية غلط، واتصلح.)'],
  ['ص١٠٥ · فوق','العنوان اللي فوق صور الحيوانات (البقرة/السمكة/الضفدع/الذبابة) مش واضح، فمكتبتوش.'],
  ['ص١٠٥ · تحت','رسمة النبات (أ / ب / الساق) والإجابات المكتوبة بخط اليد مش واضحين.'],
  ['ص١٠٨ · فوق','رسمة الجهاز بالأرقام (١)(٢)(٣)(٤) مش واضحة، فمش دخلتها في الموقع.'],
@@ -377,6 +406,9 @@ function paintProgress(){
 function stationWin(st){
   markDone(st.id);
   const u=$('#useBox'); if(u)u.classList.add('on');
+  const IN=$('#sheetIn');
+  IN.querySelectorAll('.btn').forEach(b=>{if(!b.classList.contains('ghost'))b.classList.add('locked');});
+  if(!IN.querySelector('.lockedhint')){const h=document.createElement('div');h.className='lockedhint';h.textContent='خلصت التحدي ✓ — الأزرار اتقفلت. اقفل المحطة وكمّل اللي بعدها.';IN.appendChild(h);}
   toast('تمام! المحطة خلصت ✓');
 }
 function closeSheet(){$('#sheet').classList.remove('on');}
@@ -680,19 +712,49 @@ DEV[7].init=function(root){
 };
 
 /* ================= station grid ================= */
+DEV[8].html='<div class="chal"><div class="g">🎯 '+DEV[8].goal+'</div><div class="v" id="flV">اختار جسم من تحت</div></div>'+
+ '<div class="ctrl" style="flex-wrap:wrap">'+[['خشب','1'],['فلين','1'],['ثلج','1'],['بقعة زيت','1'],['مسمار حديد','0'],['شمعة','0']].map(o=>'<button class="btn '+(o[1]==='1'?'p':'a')+'" data-f="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+
+ '<div class="rd"><div><small>النتيجة</small><b id="flR">—</b></div><div><small>ليه؟</small><b id="flWhy" style="font-size:.72rem">كثافة الجسم مقابل كثافة الماء</b></div></div>';
+DEV[8].init=function(root){
+  let n=0;
+  root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+    const fl=b.dataset.f==='1';
+    const R=$('#flR',root),W=$('#flWhy',root);
+    if(R)R.textContent=fl?'يطفو ⬆️':'يغوص ⬇️';
+    if(W)W.textContent=fl?'كثافته أقل من كثافة الماء':'كثافته أكبر من كثافة الماء';
+    if(fl){n++;if(n>=3)stationWin(DEV[8]);}
+  });
+};
 const ICON={electro:'⚡',hofmann:'🧪',coulomb:'📏',newton:'⚖️',compass:'🧭',brush:'🖌️',dialysis:'💧',shadow:'🌞'};
+const SPR=(i)=>{const c=i%4,r=(i-c)/4;return 'background-image:url(figs-v2.jpg);background-size:400% 400%;background-position:'+(c*33.333)+'% '+(r*33.333)+'%'};
+const TRY4=['electro','hofmann','coulomb','float'];
 function renderStations(){
-  $('#stations').innerHTML=DEV.map(d=>
-    '<button class="st" data-id="'+d.id+'"><div class="thumb" style="font-size:2.6rem;padding:14px 6px">'+ICON[d.id]+'</div>'+
-    '<b>'+d.ar+'</b><div class="goal">'+d.goal+'</div><div class="done">✓</div></button>').join('');
+  $('#stations').innerHTML=DEV.filter(d=>TRY4.indexOf(d.id)>=0).map(d=>
+    '<button class="st" data-id="'+d.id+'"><div class="thumb" style="padding:0;height:88px;'+(d.tile!=null?SPR(d.tile):'')+'">'+(d.tile!=null?'':ICON[d.id])+'</div>'+
+    '<b>'+d.ar+(d.off?' <span class="muted" style="font-weight:600">('+d.off+')</span>':'')+'</b><div class="goal">'+d.goal+'</div><div class="done">✓</div></button>').join('');
   $$('.st').forEach(b=>b.onclick=()=>{const st=DEV.find(x=>x.id===b.dataset.id);openStation(st);});
   paintProgress();
 }
 function renderModels(){
-  $('#models').innerHTML=MODELS.map(m=>
-    '<div style="display:flex;align-items:center;gap:10px;background:#f7faf9;border-radius:14px;padding:10px 12px;border:1px solid var(--line)">'+
-    '<span style="font-size:1.1rem">🔬</span><div style="flex:1;font-weight:700;font-size:.85rem">'+m[0]+'</div>'+
-    '<span class="chip" style="font-size:.7rem">'+m[1]+'</span></div>').join('');
+  $('#models').innerHTML=MODELS.map((m,i)=>
+    '<div class="mcard"><div class="mimg" style="'+SPR(m.t)+'"></div>'+
+    '<div class="mbody"><b>'+m.n+'</b><div class="muse">'+m.u+' <span class="chip" style="font-size:.65rem;padding:2px 8px">'+m.p+'</span></div>'+
+    '<button class="btn ghost mq" data-i="'+i+'">إيه اسمه؟ اسألني 🤔</button>'+
+    '<div class="mfb" data-fb="'+i+'"></div></div></div>').join('');
+  $$('.mq').forEach(b=>b.onclick=()=>askName(+b.dataset.i,b));
+}
+function askName(i,btn){
+  const m=MODELS[i];
+  const others=MODELS.map((x,j)=>j).filter(j=>j!==i).sort(()=>Math.random()-.5).slice(0,2).map(j=>MODELS[j].n);
+  const opts=[m.n,...others].sort(()=>Math.random()-.5);
+  const fb=document.querySelector('[data-fb="'+i+'"]');
+  btn.classList.add('locked');
+  fb.innerHTML='<div class="mq-opts">'+opts.map(o=>'<button class="opt" data-n="'+o+'">'+o+'</button>').join('')+'</div>';
+  fb.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    const ok=o.dataset.n===m.n;
+    fb.querySelectorAll('.opt').forEach(x=>{if(x.dataset.n===m.n)x.classList.add('good');else if(x===o)x.classList.add('bad');x.style.pointerEvents='none';});
+    fb.insertAdjacentHTML('beforeend','<div class="fb on '+(ok?'good':'bad')+'">'+(ok?'✅ صح':'❌ الصح')+': '+m.n+' — '+m.u+'</div>');
+  });
 }
 function renderNotes(){
   $('#notesList').innerHTML=NOTES.map(n=>'<div class="note"><b>'+n[0]+'</b><br>'+n[1]+'</div>').join('');
@@ -796,30 +858,33 @@ $('#matchReset').onclick=renderMatch;
 
 /* ================= exam ================= */
 const QS=[
- {q:'الجهاز اللي بيقيس الشحنة الكهربية الضعيفة هو:',o:['الكولوم ميتر','النيوتن ميتر','البوصلة'],a:0,w:'ص١٠٤: الكولوم ميتر بيقيس الشحنة الكهربية الضعيفة.'},
- {q:'الجهاز اللي بيحلل الماء إلى عنصريه هو:',o:['الإلكترونوسكوب','فولتامتر هوفمان','جهاز الغسيل الكلوي'],a:1,w:'ص١٠٤: فولتامتر هوفمان بيحلل الماء لهيدروجين وأكسجين.'},
- {q:'في فولتامتر هوفمان، الغاز (١) عند القطب السالب هو:',o:['الأكسجين','الهيدروجين','بخار الماء'],a:1,w:'ص١٠٦: (١) هيدروجين عند القطب السالب، (٢) أكسجين عند الموجب.'},
- {q:'الغاز (٢) عند القطب الموجب هو:',o:['الأكسجين','الهيدروجين','نيتروجين'],a:0,w:'ص١٠٦: (٢) هو الأكسجين.'},
- {q:'النيوتن ميتر (الميزان الزنبركي) بيقيس:',o:['وزن الجسم','درجة الحرارة','شدة التيار'],a:0,w:'ص١٠٤: النيوتن ميتر بيقيس وزن الجسم.'},
- {q:'البوصلة بتستخدم في:',o:['قياس الكتلة','تحديد الاتجاهات الجغرافية الأربعة','قياس الشحنة'],a:1,w:'ص١٠٤: البوصلة لتحديد الاتجاهات الجغرافية الأربعة.'},
- {q:'الفرشاة المغناطيسية بتستخدم في:',o:['الكشف عن البصمات غير الواضحة','قياس الوزن','تحليل الماء'],a:0,w:'ص١٠٤: بيستخدمها خبراء الأدلة الجنائية للبصمات غير الواضحة.'},
- {q:'الجهاز اللي بيعمل دور الكُلى في تنقية الدم هو:',o:['الغسيل الكلوي','الكولوم ميتر','الإلكترونوسكوب'],a:0,w:'ص١٠٤: جهاز الغسيل الكلوي بينقّي الدم.'},
- {q:'الإلكترونوسكوب بيكشف عن:',o:['وزن الجسم','الحالة الكهربية للجسم ونوع الشحنة','طول الظل'],a:1,w:'ص١٠٤: الحالة الكهربية + نوع الشحنة + مقارنة مقدارها.'},
- {q:'الأميبا بتتحرك بـ:',o:['الأهداب','الأقدام الكاذبة','السوط'],a:1,w:'ص١٠٥: الأميبا بالأقدام الكاذبة.'},
- {q:'اليوجلينا بتتحرك بـ:',o:['السوط','الأقدام الكاذبة','الأهداب'],a:0,w:'ص١٠٥: اليوجلينا بالسوط.'},
- {q:'البراميسيوم بيتحرك بـ:',o:['الأهداب','السوط','الأقدام الكاذبة'],a:0,w:'ص١٠٥: البراميسيوم بالأهداب.'},
- {q:'عدد مجموعات العناصر الانتقالية:',o:['٨ مجموعات','١٠ مجموعات','١٢ مجموعة'],a:1,w:'ص١٠٦: العناصر الانتقالية ١٠ مجموعات.'},
- {q:'الميثان CH4 عبارة عن:',o:['مركب عضوي: كربون + ٤ هيدروجين','مركب غير عضوي','عنصر'],a:0,w:'ص١٠٧: الميثان عضوي، ذرة كربون و٤ ذرات هيدروجين، رابطة تساهمية أحادية.'},
- {q:'نواتج عملية البناء الضوئي:',o:['ماء وأكسجين','جلوكوز وأكسجين','ثاني أكسيد الكربون'],a:1,w:'ص١٠٨: ماء + ثاني أكسيد كربون + ضوء ← جلوكوز + أكسجين.'},
- {q:'الجسم اللي يطفو على الماء:',o:['مسمار الحديد','الفلين','الشمعة'],a:1,w:'ص١٠٧: الفلين والخشب والثلج وبقعة الزيت تطفو، والمسمار والشمعة تغوص.'}
+ {q:'الجهاز اللي بيقيس الشحنة الكهربية الضعيفة هو:',o:['الكولوم ميتر','النيوتن ميتر','البوصلة'],a:0,w:'ليه؟ لأنه هو المخصص للشحنات الضعيفة، والنيوتن ميتر بيقيس الوزن والبوصلة بتحدد الاتجاه. (ص١٠٤)'},
+ {q:'الجهاز اللي بيحلل الماء إلى عنصريه هو:',o:['الإلكترونوسكوب','فولتامتر هوفمان','جهاز الغسيل الكلوي'],a:1,w:'ليه؟ لأن الكهرباء بتمر في الماء فتفصل الهيدروجين عن الأكسجين. (ص١٠٤، ١٠٦)'},
+ {q:'في فولتامتر هوفمان، الغاز (١) عند القطب السالب هو:',o:['الأكسجين','الهيدروجين','بخار الماء'],a:1,w:'ليه؟ لأن الغاز اللي بيتجمع عند القطب السالب في تحليل الماء هو الهيدروجين. (ص١٠٦)'},
+ {q:'الغاز (٢) عند القطب الموجب هو:',o:['الأكسجين','الهيدروجين','نيتروجين'],a:0,w:'ليه؟ لأن القطب الموجب بيطلّع الأكسجين، والسالب بيطلّع الهيدروجين. (ص١٠٦)'},
+ {q:'النيوتن ميتر (الميزان الزنبركي) بيقيس:',o:['وزن الجسم','درجة الحرارة','شدة التيار'],a:0,w:'ليه؟ لأن الزنبرك بيتمدّ بقدر وزن الجسم، والتدريج متظبط على النيوتن. (ص١٠٤)'},
+ {q:'البوصلة بتستخدم في:',o:['قياس الكتلة','تحديد الاتجاهات الجغرافية الأربعة','قياس الشحنة'],a:1,w:'ليه؟ لأن إبرتها الممغنطة بتتجه دايماً في اتجاه شمال–جنوب. (ص١٠٤)'},
+ {q:'الفرشاة المغناطيسية بتستخدم في:',o:['الكشف عن البصمات غير الواضحة','قياس الوزن','تحليل الماء'],a:0,w:'ليه؟ لأن برادة الحديد المغناطيسية بتلتصق بآثار البصمة، فيستخدمها خبراء الأدلة الجنائية. (ص١٠٤)'},
+ {q:'الجهاز اللي بيعمل دور الكُلى في تنقية الدم هو:',o:['الغسيل الكلوي','الكولوم ميتر','الإلكترونوسكوب'],a:0,w:'ليه؟ لأنه بياخد الدم ويرجّعه من غير السموم، يعني بيعمل شغل الكُلى. (ص١٠٤)'},
+ {q:'الإلكترونوسكوب بيكشف عن:',o:['وزن الجسم','الحالة الكهربية للجسم ونوع الشحنة','طول الظل'],a:1,w:'ليه؟ لأن ورقتي الزجاج بتتباعدا لما الجسم يبقى مشحون، ومقدار التباعد بيدل على الشحنة. (ص١٠٤)'},
+ {q:'الأميبا بتتحرك بـ:',o:['الأهداب','الأقدام الكاذبة','السوط'],a:1,w:'ليه؟ لأنها بتزحف بانتفاخ جزء من جسمها (قدم كاذبة) والجزء التاني بيتسحب. (ص١٠٥)'},
+ {q:'اليوجلينا بتتحرك بـ:',o:['السوط','الأقدام الكاذبة','الأهداب'],a:0,w:'ليه؟ لأن عندها سوط طويل بتلفّه فتدفع نفسها. (ص١٠٥)'},
+ {q:'البراميسيوم بيتحرك بـ:',o:['الأهداب','السوط','الأقدام الكاذبة'],a:0,w:'ليه؟ لأن جسمه مغطى بأهداب صغيرة بتتحرك مع بعض فتدفعه. (ص١٠٥)'},
+ {q:'عناصر الفئة (أ) هي:',o:['العناصر الممثلة، ٨ مجموعات','العناصر الانتقالية، ١٠ مجموعات','الغازات النبيلة، ٦ مجموعات'],a:0,w:'ليه؟ لأن الفئة (أ) = العناصر الممثلة وعدد مجموعاتها ٨، والفئة (ب) = الانتقالية وعدد مجموعاتها ١٠. (ص١٠٦)'},
+ {q:'عدد مجموعات العناصر الانتقالية:',o:['٨ مجموعات','١٠ مجموعات','١٢ مجموعة'],a:1,w:'ليه؟ لأنها بتاخد الفئة (ب) اللي فيها ١٠ مجموعات، وفيها اللانثانيدات والأكتينيدات. (ص١٠٦)'},
+ {q:'الميثان CH4 عبارة عن:',o:['مركب عضوي: كربون + ٤ هيدروجين','مركب غير عضوي','عنصر'],a:0,w:'ليه؟ لأنه مركب من كربون وهيدروجين برابطة تساهمية أحادية، وكل مركبات الكربون والهيدروجين عضوية. (ص١٠٧)'},
+ {q:'نواتج عملية البناء الضوئي:',o:['ماء وأكسجين','جلوكوز وأكسجين','ثاني أكسيد الكربون'],a:1,w:'ليه؟ لأن الماء وثاني أكسيد الكربون وضوء الشمس بيتحولوا في الورقة لجلوكوز وأكسجين. (ص١٠٨)'},
+ {q:'الجسم اللي يطفو على الماء:',o:['مسمار الحديد','الفلين','الشمعة'],a:1,w:'ليه؟ لأن كثافة الفلين أقل من كثافة الماء، فبيطفو، والمسمار والشمعة أعلى كثافة فبيغوصوا. (ص١٠٧)'},
+ {q:'اللزوجة والكثافة:',o:['خصائص فيزيائية','خصائص كيميائية','تغيرات كيميائية'],a:0,w:'ليه؟ لأن الاتنين بيتقاسوا من غير ما المادة تتحول لمادة جديدة، فكلاهما خاصية فيزيائية. (ص١٠٧)'}
 ];
-let exTimer=null, exLeft=480, exAns=[], exDone=false;
+let exTimer=null, exLeft=480, exAns=[], exDone=false, EXL=QS;
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function startExam(){
-  exAns=new Array(QS.length).fill(null);exDone=false;exLeft=480;
+function startExam(list){
+  EXL=(list&&list.length)?list:QS;
+  exAns=new Array(EXL.length).fill(null);exDone=false;exLeft=EXL.length<=6?240:480;
   $('#examStart').style.display='none';$('#examResult').style.display='none';
   $('#examBody').style.display='block';
-  $('#qlist').innerHTML=QS.map((q,i)=>{
+  $('#qlist').innerHTML=EXL.map((q,i)=>{
     const opts=shuffle(q.o.map((t,j)=>({t,j})));
     return '<div class="q" data-i="'+i+'"><div class="qt">'+ar(i+1)+'. '+q.q+'</div>'+
       opts.map(o=>'<button class="opt" data-j="'+o.j+'">'+o.t+'</button>').join('')+
@@ -829,7 +894,7 @@ function startExam(){
     const i=+qEl.dataset.i;
     $$('.opt',qEl).forEach(b=>b.onclick=()=>{
       if(exAns[i]!==null)return;
-      const j=+b.dataset.j, q=QS[i], right=q.a;
+      const j=+b.dataset.j, q=EXL[i], right=q.a;
       exAns[i]=j;
       $$('.opt',qEl).forEach(o=>{
         if(+o.dataset.j===right)o.classList.add('good');
@@ -842,7 +907,8 @@ function startExam(){
     });
   });
   updateCount();
-  $('#clock').textContent='٠٨:٠٠';
+  const tot=exLeft;
+  $('#clock').textContent=ar(String(Math.floor(tot/60)).padStart(2,'0'))+':'+ar(String(tot%60).padStart(2,'0'));
   clearInterval(exTimer);
   exTimer=setInterval(()=>{
     exLeft--;if(exLeft<0){exLeft=0;}
@@ -850,31 +916,37 @@ function startExam(){
     $('#timer').classList.toggle('warn',exLeft<=60);
     if(exLeft===0){clearInterval(exTimer);endExam(true);}
   },1000);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateCount(){
   const answered=exAns.filter(a=>a!==null).length;
-  $('#qcount').textContent='سؤال '+ar(answered)+' من '+ar(QS.length);
+  $('#qcount').textContent='سؤال '+ar(answered)+' من '+ar(EXL.length);
 }
 function endExam(auto){
   if(exDone)return;exDone=true;clearInterval(exTimer);
   let score=0;const wrong=[];
-  QS.forEach((q,i)=>{if(exAns[i]===q.a)score++;else wrong.push(i);});
+  EXL.forEach((q,i)=>{if(exAns[i]===q.a)score++;else wrong.push(i);});
   $('#examBody').style.display='none';
   const res=$('#examResult');res.style.display='block';
-  const pct=Math.round(score/QS.length*100);
-  let msg=pct>=90?'ممتاز جداً! جاهز للامتحان 🎉':pct>=70?'كويس جداً، راجع الأخطاء بس 👌':pct>=50?'محتاج مراجعة سريعة 💪':'يلا نراجع المحطات من الأول 📚';
-  res.innerHTML='<div class="card"><div class="score"><div class="big">'+ar(score)+' من '+ar(QS.length)+'</div>'+
+  const pct=Math.round(score/EXL.length*100);
+  const best=load('best',0); if(pct>best)save('best',pct);
+  let msg=pct>=90?'ممتاز جداً! جاهز للامتحان 🎉':pct>=70?'كويس جداً، راجع الأخطاء بس 👌':pct>=50?'محتاج مراجعة سريعة 💪':'يلا نراجع الأشكال من الأول 📚';
+  res.innerHTML='<div class="card"><div class="score"><div class="big">'+ar(score)+' من '+ar(EXL.length)+'</div>'+
     '<p class="muted">'+msg+'</p>'+
+    '<p class="muted" style="font-size:.78rem">أعلى درجة محفوظة على جهازك: '+ar(Math.max(best,pct))+'٪</p>'+
     (auto?'<p class="muted">الوقت خلص، الورقة اتسلّمت لوحدها.</p>':'')+
-    '<button class="btn p" id="againBtn">امتحان تاني</button></div></div>'+
-    (wrong.length?'<h3 style="margin:12px 4px 8px">راجع الأخطاء ('+ar(wrong.length)+')</h3>'+
-      wrong.map(i=>'<div class="rev"><b>'+ar(i+1)+'. '+QS[i].q+'</b><br>الإجابة الصح: '+QS[i].o[QS[i].a]+'<br><span class="muted">'+QS[i].w+'</span></div>').join('')
+    '<div class="ctrl" style="flex-wrap:wrap">'+
+    (wrong.length?'<button class="btn v" id="wrongBtn">راجع الغلط بس ('+ar(wrong.length)+')</button>':'')+
+    '<button class="btn p" id="againBtn">امتحان تاني</button></div></div></div>'+
+    (wrong.length?'<h3 style="margin:12px 4px 8px">الأخطاء ('+ar(wrong.length)+')</h3>'+
+      wrong.map(i=>'<div class="rev"><b>'+ar(i+1)+'. '+EXL[i].q+'</b><br>الإجابة الصح: <b>'+EXL[i].o[EXL[i].a]+'</b><br><span class="muted">'+EXL[i].w+'</span></div>').join('')
       :'<div class="rev">مفيش أخطاء. تحفة 🎯</div>');
-  $('#againBtn').onclick=startExam;
+  addMist(wrong.map(i=>({t:EXL[i].q,d:'الصح: '+EXL[i].o[EXL[i].a]+' — '+EXL[i].w})));
+  $('#againBtn').onclick=()=>startExam(QS);
+  const wb=$('#wrongBtn'); if(wb)wb.onclick=()=>startExam(wrong.map(i=>EXL[i]));
   if(pct>=70)confetti();
   window.scrollTo({top:0,behavior:'smooth'});
 }
-$('#examGo').onclick=startExam;
 $('#examEnd').onclick=()=>endExam(false);
 
 /* ================= sheet ================= */
@@ -885,7 +957,7 @@ function renderSheet(){
    '<h2 style="margin-top:14px">النماذج</h2><ul>'+MODELS.map(m=>'<li>'+m[0]+' <span class="muted">('+m[1]+')</span></li>').join('')+'</ul>'+
    '<h2>حقائق لازم تحفظها</h2><ul>'+
    '<li>حركة الكائنات: الأميبا <b>أقدام كاذبة</b> · اليوجلينا <b>سوط</b> · البراميسيوم <b>أهداب</b>. (ص١٠٥)</li>'+
-   '<li>العناصر الانتقالية <b>١٠ مجموعات</b>، وفيها اللانثانيدات والأكتينيدات. (ص١٠٦)</li>'+
+   '<li>عناصر الفئة (أ) = <b>العناصر الممثلة</b> وعدد مجموعاتها <b>٨</b> · عناصر الفئة (ب) = <b>العناصر الانتقالية</b> وعدد مجموعاتها <b>١٠</b>، وفيها اللانثانيدات والأكتينيدات. (ص١٠٦)</li>'+
    '<li>المخلوط المتجانس ينفصل بـ<b>التبخر والتكثيف</b>. (ص١٠٦)</li>'+
    '<li>الميثان CH4: مركب <b>عضوي</b> · ذرة كربون + ٤ هيدروجين · رابطة <b>تساهمية أحادية</b> · المجموعة 4A. (ص١٠٧)</li>'+
    '<li>اللزوجة: العسل أعلى لزوجة من الماء · الكثافة: الفلين أقل كثافة من الحديد · الاتنين <b>خصائص فيزيائية</b>. (ص١٠٧)</li>'+
@@ -1035,22 +1107,46 @@ function nextMock(){
     if(mk.left<=0){clearInterval(mk.t);mk.res.push({f:fig,ok:false});mk.i++;setTimeout(nextMock,500);}
   },1000);
 }
+function addMist(items){
+  const m=load('mist',[]);
+  items.forEach(x=>{if(!m.some(y=>y.t===x.t))m.unshift(x);});
+  save('mist',m.slice(0,40));
+  renderMist();
+}
+function renderMist(){
+  const box=$('#mistList'); if(!box)return;
+  const m=load('mist',[]);
+  box.innerHTML=m.length?m.map(x=>'<div class="rev"><b>'+x.t+'</b><br>'+x.d+'</div>').join(''):'<div class="rev">مفيش أخطاء مسجلة. 👌</div>';
+}
 function endMock(){
   const box=$('#figBox');
   box.innerHTML='<div class="card"><div class="score"><div class="big">'+ar(mk.score)+' من '+ar(mk.list.length)+'</div>'+
     '<p class="muted">'+(mk.score===mk.list.length?'كل الأشكال صح 🎉':'راجع الأشكال اللي فاتتك تحت')+'</p></div></div>'+
     mk.res.map(r=>'<div class="rev"><b>'+r.f.title+' ('+r.f.page+')</b> '+(r.ok?'✅':'❌')+'<br><span class="muted">'+r.f.zones.map(z=>ar(z.n)+' = '+z.t).join(' · ')+'</span></div>').join('')+
     '<div class="ctrl"><button class="btn p" id="mkAgain">امتحان تجريبي تاني</button></div>';
+  addMist(mk.res.filter(r=>!r.ok).map(r=>({t:r.f.title+' ('+r.f.page+')',d:r.f.zones.map(z=>ar(z.n)+' = '+z.t).join(' · ')})));
   $('#mkAgain').onclick=startMock;
   if(mk.score>=4)confetti();
 }
 
 /* ================= boot ================= */
 renderStations();renderModels();renderNotes();renderMatch();renderSheet();
-try{renderFigures();}catch(e){console&&console.warn(e);}
+try{$('#figBox').innerHTML='';}catch(e){}
 $('#mockGo').onclick=startMock;
 var _rp=$('#resetProg'); if(_rp)_rp.onclick=function(){done={};save('done',done);paintProgress();toast('العدّاد رجع صفر');};
+const mg=$('#mcqGo'); if(mg)mg.onclick=()=>{go('mcq');startExam(QS);};
+const cm=$('#clearMist'); if(cm)cm.onclick=()=>{save('mist',[]);renderMist();toast('اتمسحت');};
+renderMist();
 window.ML={go:go,DEV:DEV,openStation:openStation};
+const ssBtn=$('#startStudy');
+if(ssBtn)ssBtn.onclick=()=>{const el=$('#models');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});toast('ابدأ من أول شكل 👇');};
+let _ip=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_ip=e;});
+const ib=$('#installBtn');
+if(ib)ib.onclick=async()=>{
+  if(_ip){_ip.prompt();const r=await _ip.userChoice;_ip=null;toast(r&&r.outcome==='accepted'?'تمام، هتلاقيها على الشاشة 📲':'مفيش مشكلة، تقدر تجرب بعدين');}
+  else{toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»');}
+};
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
 }
