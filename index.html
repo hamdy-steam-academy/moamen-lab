@@ -399,8 +399,9 @@ function markDone(id){
 }
 function paintProgress(){
   const n=Object.keys(done).length, total=DEV.length;
-  $('#pbar').style.width=(n/total*100)+'%';
-  $('#ptxt').textContent=ar(n)+' من '+ar(total);
+  const _pb=$('#pbar'),_pt=$('#ptxt');
+  if(_pb)_pb.style.width=(n/total*100)+'%';
+  if(_pt)_pt.textContent=ar(n)+' من '+ar(total);
   $$('.st').forEach(s=>s.classList.toggle('ok',!!done[s.dataset.id]));
 }
 function stationWin(st){
