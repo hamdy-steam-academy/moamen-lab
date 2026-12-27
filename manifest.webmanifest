@@ -1,0 +1,17 @@
+{
+  "name": "المعمل الافتراضي · علوم أولى إعدادي",
+  "short_name": "معمل مؤمن",
+  "description": "مراجعة الاختبار العملي علوم: أشكال وأجهزة بصورة واسم واستخدام + امتحان تجريبي.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#edf3f2",
+  "theme_color": "#0b3b46",
+  "icons": [
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
