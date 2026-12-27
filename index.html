@@ -193,6 +193,7 @@ nav button.on{color:var(--teal);font-weight:800;transform:translateY(-2px)}
 .mbody{flex:1;min-width:0}
 .mbody b{display:block;font-size:.9rem;line-height:1.4}
 .muse{font-size:.78rem;color:var(--muted);margin:2px 0 6px}
+.muse .chip{display:block;width:max-content;margin-top:4px}
 .mq{font-size:.72rem;padding:6px 10px}
 .mq-opts{display:grid;gap:6px;margin-top:6px}
 .mq-opts .opt{font-size:.8rem;padding:8px;text-align:right}
@@ -214,10 +215,10 @@ img,svg{max-width:100%}
       </div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>٨</b><span>محطات</span></div>
-      <div class="stat"><b>٧</b><span>نماذج</span></div>
-      <div class="stat"><b>٨</b><span>تحديات</span></div>
-      <div class="stat"><b>١٦</b><span>سؤال</span></div>
+      <div class="stat"><b>١٥</b><span>شكل وجهاز</span></div>
+      <div class="stat"><b>٤</b><span>تجارب</span></div>
+      <div class="stat"><b>١٨</b><span>سؤال</span></div>
+      <div class="stat"><b>٥</b><span>أشكال في الامتحان</span></div>
     </div>
   </div>
   <button class="btn ghost" id="installBtn" style="margin-top:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:8px 12px;font-size:.8rem;border-radius:14px">ثبّتها على الشاشة 📲</button>
@@ -242,7 +243,14 @@ img,svg{max-width:100%}
   <section class="view" id="v-mist"><div class="card"><h2>أخطائي 📕</h2><p class="muted">كل حاجة غلطت فيها بتتسجل هنا تلقائي.</p><div class="ctrl"><button class="btn ghost" id="clearMist">امسح الأخطاء</button></div></div><div id="mistList"></div></section>
 
   <!-- ============ LABEL ============ -->
-  <section class="view" id="v-exam"><div class="card"><h2>امتحان تجريبي ⏱️</h2><p class="muted">زي الامتحان: شكل قدامك و٣٠ ثانية.</p><div class="ctrl" style="flex-wrap:wrap"><button class="btn p" id="mockGo" style="flex:1;padding:14px">٥ أشكال × ٣٠ ثانية</button><button class="btn v" id="mcqGo" style="flex:1;padding:14px">١٨ سؤال</button></div></div><div id="figBox"></div></section>
+  <section class="view" id="v-exam"><div class="card"><h2>امتحان تجريبي ⏱️</h2><p class="muted">زي الامتحان: شكل قدامك و٣٠ ثانية.</p><div class="ctrl" style="flex-wrap:wrap"><button class="btn p" id="mockGo" style="flex:1;padding:14px">٥ أشكال × ٣٠ ثانية</button><button class="btn v" id="mcqGo" style="flex:1;padding:14px">١٨ سؤال</button></div></div>
+    <div class="card"><h3 style="margin-bottom:6px">إزاي بيشتغل؟</h3>
+      <ul style="margin:0;padding-inline-start:18px;font-size:.9rem;line-height:1.9">
+        <li>امتحان الأشكال: ٥ أشكال، ٣٠ ثانية لكل شكل، تسحب الاسم على الرقم.</li>
+        <li>امتحان الأسئلة: ١٨ سؤال، سطر «ليه؟» بعد كل إجابة.</li>
+        <li>أي غلطة بتتسجل في تاب «أخطائي» تلقائي.</li>
+      </ul></div>
+    <div id="figBox"></div></section>
 
   <!-- ============ MATCH ============ -->
   <section class="view" id="v-match">
@@ -727,7 +735,7 @@ DEV[8].init=function(root){
     if(fl){n++;if(n>=3)stationWin(DEV[8]);}
   });
 };
-const ICON={electro:'⚡',hofmann:'🧪',coulomb:'📏',newton:'⚖️',compass:'🧭',brush:'🖌️',dialysis:'💧',shadow:'🌞'};
+const ICON={electro:'⚡',hofmann:'🧪',coulomb:'📏',newton:'⚖️',compass:'🧭',brush:'🖌️',dialysis:'💧',shadow:'🌞',float:'🪵'};
 const SPR=(i)=>{const c=i%4,r=(i-c)/4;return 'background-image:url(figs-v2.jpg);background-size:400% 400%;background-position:'+(c*33.333)+'% '+(r*33.333)+'%'};
 const TRY4=['electro','hofmann','coulomb','float'];
 function renderStations(){
