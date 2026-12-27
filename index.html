@@ -266,7 +266,7 @@ img,svg{max-width:100%}
   <section class="view" id="v-mcq">
     <div id="examStart" class="card" style="text-align:center">
       <h2>امتحان زي الورقة 📝</h2>
-      <p class="muted">١٦ سؤال · ٨ دقايق · تصحيح فوري ومراجعة الأخطاء في الآخر.</p>
+      <p class="muted" id="examMeta">١٨ سؤال · ٨ دقايق · تصحيح فوري ومراجعة الأخطاء في الآخر.</p>
       <button class="btn p" id="examGo" style="width:100%;padding:14px">ابدأ الامتحان</button>
     </div>
     <div id="examBody" style="display:none">
@@ -1145,6 +1145,7 @@ try{$('#figBox').innerHTML='';}catch(e){}
 $('#mockGo').onclick=startMock;
 var _rp=$('#resetProg'); if(_rp)_rp.onclick=function(){done={};save('done',done);paintProgress();toast('العدّاد رجع صفر');};
 const mg=$('#mcqGo'); if(mg)mg.onclick=()=>{go('mcq');startExam(QS);};
+const _em=$('#examMeta'); if(_em)_em.textContent=ar(QS.length)+' سؤال · ٨ دقايق · تصحيح فوري ومراجعة الأخطاء في الآخر.';
 const cm=$('#clearMist'); if(cm)cm.onclick=()=>{save('mist',[]);renderMist();toast('اتمسحت');};
 renderMist();
 window.ML={go:go,DEV:DEV,openStation:openStation};
